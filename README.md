@@ -9,7 +9,7 @@
 ### 下载模拟器和系统镜像
 
 1. 下载 [BBK7980 模拟器（Windows x64）](https://github.com/HelloClyde/BBK7980-emulator/releases/download/v0.6.3/BBK7980-emulator-0.6.3-win64.zip)，完整解压。
-2. 下载 [V1.10 系统镜像](https://github.com/HelloClyde/BBK7980-emulator/releases/download/v0.6.3/BBK7980-V1.10-runtime.zip)，把压缩包里的整个 `runtime` 文件夹解压到 `BBK7980.exe` 旁边。镜像包含 V1.10 原厂固件、预装 NAND、兼容字库和扫雷。
+2. 下载 [V1.10 系统镜像（真机字库）](https://github.com/HelloClyde/BBK7980-emulator/releases/download/v0.6.3/BBK7980-V1.10-runtime-stock-font.zip)，把压缩包里的整个 `runtime` 文件夹解压到 `BBK7980.exe` 旁边。镜像包含 V1.10 原厂固件、预装 NAND、V1.30 真机导出字库和扫雷。
 3. 双击 `BBK7980.exe`，模拟器会自动读取该目录并进入系统。
 
 ```text
@@ -65,7 +65,7 @@ macOS 应用默认使用 `~/Library/Application Support/BBK7980/runtime`。首�
 
 ### 导入真机字库
 
-已有存档时，先打开原来的模拟器，再点「导入文件」。如果真机字库在 ZIP 里，先解压，再选中 `font.bin` 或包内文件名为 `font.bin` 的 7980 联机传输包。导入成功后会替换当前 NAND 中的字库，其他文件和存档会保留。
+已有存档时，先从新版镜像 ZIP 解压出 `7980-V1.30-font.bin`。打开原来的模拟器，点「导入文件」并选择该文件。导入成功后会替换当前 NAND 中的 `font.bin`，其他文件和存档会保留。
 
 朗文 7980 V1.30 真机导出的字库已在 V1.10 模拟系统上验证，可显示 12、16 和 24 点阵字形。
 
@@ -120,6 +120,6 @@ python3 package.py
 
 ## 已知限制和许可
 
-兼容字库基于 GNU Unifont，字形与原厂字库有差别。PSG 方波旋律可输出，原机语音尚未实现，中文输入法仍有兼容问题。RAM 和部分外设的参数是模拟模型，真机容量和完整电气时序仍待确认。更多实现细节见 [硬件研究](hardware.md)。
+从官网升级包自行生成镜像时，使用基于 GNU Unifont 的兼容字库，字形与真机字库有差别。PSG 方波旋律可输出，原机语音尚未实现，中文输入法仍有兼容问题。RAM 和部分外设的参数是模拟模型，真机容量和完整电气时序仍待确认。更多实现细节见 [硬件研究](hardware.md)。
 
 模拟器采用 [GPL-3.0](COPYING)。感谢 9288 / GAM4980 和 Unifont 的贡献者，见 [第三方组件与致谢](THIRD_PARTY.md)。
